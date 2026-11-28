@@ -1,11 +1,13 @@
 {
   "name": "s-and-p-500-companies",
   "title": "S&P 500 Companies",
-  "description": "List of companies currently in the S&P 500 index (Standard and Poor's 500), a free-float, capitalisation-weighted index of the 500 largest publicly listed US stocks by market cap. Includes ticker symbol, company name, GICS sector and sub-industry, headquarters location, date added to the index, SEC CIK number, and founding year. Data is sourced from Wikipedia and updated daily.",
+  "description": "S&P 500 constituent securities sourced from Wikipedia. Includes ticker symbol, security name, GICS sector and sub-industry, headquarters location, date added, SEC CIK, and founding information. A GitHub Action refreshes the data daily.",
+  "status": "monitored",
   "collection": "reference-data",
+  "upkeep": {"mode":"living","refresh":"daily","workflow":".github/workflows/actions.yml"},
   "licenses": [
     {
-      "name": "ODC-PDDL-1.0",
+      "name": "PDDL-1.0",
       "path": "http://opendatacommons.org/licenses/pddl/",
       "title": "Open Data Commons Public Domain Dedication and License v1.0"
     }
@@ -20,14 +22,14 @@
   "views": [
     {
       "name": "sector-composition",
-      "title": "S&P 500 Companies by Sector",
-      "description": "Number of companies in the S&P 500 index by GICS sector. Industrials and Financials each have the most constituents (~75–80), while Energy and Communication Services have the fewest. Note that sector weights by market cap differ significantly — Information Technology dominates market cap despite ranking third by count.",
+      "title": "S&P 500 Securities by Sector",
+      "description": "Number of constituent securities by GICS sector. Industrials has the most (83); Information Technology and Financials tie for second (76 each). Energy (21) and Communication Services (22) have the fewest. These counts do not measure market-cap weights.",
       "resources": ["sector-counts"],
       "specType": "plot",
       "spec": {
         "height": 380,
         "marginLeft": 200,
-        "x": { "label": "Number of Companies", "grid": true },
+        "x": { "label": "Number of Securities", "grid": true },
         "y": { "label": null },
         "marks": [
           {
@@ -44,7 +46,7 @@
     {
       "name": "sector-counts",
       "path": "data/sector-counts.csv",
-      "description": "Aggregated count of S&P 500 constituent companies by GICS sector, derived from the constituents resource. The total may exceed 500 because a small number of companies have multiple share classes listed in the index.",
+      "description": "Counts of constituent securities by GICS sector, derived from the constituents resource. The 503 securities represent 500 distinct SEC CIKs; three issuers each have two share classes.",
       "format": "csv",
       "mediatype": "text/csv",
       "schema": {
@@ -57,7 +59,7 @@
           {
             "name": "count",
             "type": "integer",
-            "description": "Number of S&P 500 constituent companies"
+            "description": "Number of S&P 500 constituent securities in the sector"
           }
         ]
       }
@@ -98,7 +100,7 @@
           {
             "name": "Date added",
             "type": "date",
-            "description": "Date the company was added to the S&P 500 index, in YYYY-MM-DD format"
+            "description": "Date associated with the security's addition to the S&P 500, as reported by Wikipedia, in YYYY-MM-DD format"
           },
           {
             "name": "CIK",
@@ -108,7 +110,7 @@
           {
             "name": "Founded",
             "type": "string",
-            "description": "Year the company was founded. Some entries include a parenthetical note, e.g. '2013 (1888)', indicating the year of the current legal entity followed by the predecessor organisation's founding year"
+            "description": "Founding information as reported by Wikipedia, preserved as text. Values may contain multiple years and explanatory notes; no uniform date ordering is implied."
           }
         ]
       }

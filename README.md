@@ -1,20 +1,24 @@
 <a className="gh-badge" href="https://datahub.io/core/s-and-p-500-companies"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-# S&P 500 Companies Dataset
+## What stands out
 
-List of companies in the S&P 500 (Standard and Poor's 500). The S&P 500 is a free-float, capitalization-weighted index of the top 500 publicly listed stocks in the US (top 500 by market cap). The dataset includes a list of all the stocks contained therein.
+Industrials has the most constituent securities (83 of 503); Information Technology and Financials tie for second with 76 each. Counts are of securities, not market-cap weights.
+
+List of S&P 500 (Standard and Poor's 500) constituent securities, sourced from Wikipedia and refreshed daily by a GitHub Action. The data contains 503 securities representing 500 distinct SEC Central Index Keys (CIKs), because some companies have more than one share class in the index.
 
 ## Data
 
-Information on S&P 500 index used to be available on the [official webpage on the Standard and Poor's website][sp-home] but until they publish it back, Wikipedia's [List of S&P 500 companies][sp-list] is the best up-to-date and open data source.
+A GitHub Action refreshes the data daily from Wikipedia ([workflow](.github/workflows/actions.yml)).
 
-The `Founded` field contains mixed-format values for some companies — e.g. `2013 (1888)` — where the first year is the current legal entity's founding date and the parenthetical year is the predecessor organisation's founding date.
+The scraper extracts constituent information from Wikipedia's [List of S&P 500 companies][sp-list].
+
+The `Founded` field preserves mixed-format founding information from Wikipedia, including single years, multiple years and explanatory notes. Entries such as `2013 (1888)`, `1939 (2015)` and `1904/1946/1959` do not follow a uniform date ordering.
 
 [sp-list]: https://en.wikipedia.org/wiki/List_of_S%26P_500_companies
 
 ## Sources
 
-Detailed information on the S&P 500 (primarily in XLS format) used to be obtained from its [official webpage on the Standard and Poor's website][sp-home] - it was free but registration was required.
+The index provider is S&P Dow Jones Indices ([website][sp-home]). The extraction source for this dataset is Wikipedia's [List of S&P 500 companies][sp-list].
 
 [sp-home]: http://www.spindices.com/indices/equity/sp-500
 
@@ -23,10 +27,7 @@ Detailed information on the S&P 500 (primarily in XLS format) used to be obtaine
 
 ## General Financial Notes
 
-Publicly listed US companies are obliged various reports on a regular basis with the SEC. Of these 2 types are of especial interest to investors and others interested in their finances and business. These are:
-
-- 10-K = Annual Report
-- 10-Q = Quarterly report
+US domestic reporting companies generally file Form 10-K annually and Form 10-Q for the first three fiscal quarters of their fiscal year. Other issuer categories may use different forms.
 
 ## Development
 
@@ -39,7 +40,9 @@ The pipeline relies on Python, so you'll need to have it installed on your machi
 
 Alternatively, you can use the provided Makefile to run the scraping with a simple `make`. It'll create a virtual environment, install the dependencies and run the script.
 
-## License
+## Source and licence
+
+Source: Wikipedia's [List of S&P 500 companies][sp-list].
 
 All data is licensed under the [Open Data Commons Public Domain Dedication and License][pddl]. All code is licensed under the MIT/BSD license.
 
