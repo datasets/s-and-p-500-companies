@@ -4,11 +4,11 @@
 
 Industrials has the most constituent securities (83 of 503); Information Technology and Financials tie for second with 76 each. Counts are of securities, not market-cap weights.
 
-List of S&P 500 (Standard and Poor's 500) constituent securities, sourced from Wikipedia and refreshed daily by a GitHub Action. The data contains 503 securities representing 500 distinct SEC Central Index Keys (CIKs), because some companies have more than one share class in the index.
+List of S&P 500 (Standard and Poor's 500) constituent securities, sourced from Wikipedia; a GitHub Action checks Wikipedia daily and commits when the list changes. The data contains 503 securities representing 500 distinct SEC Central Index Keys (CIKs), because some companies have more than one share class in the index.
 
 ## Data
 
-Updated daily: a GitHub Action refreshes the data from Wikipedia ([workflow](.github/workflows/actions.yml)).
+Checked daily: a GitHub Action compares the data with Wikipedia and commits when membership changes ([workflow](.github/workflows/actions.yml)).
 
 The scraper extracts constituent information from Wikipedia's [List of S&P 500 companies][sp-list].
 

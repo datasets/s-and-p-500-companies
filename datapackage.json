@@ -1,10 +1,14 @@
 {
   "name": "s-and-p-500-companies",
   "title": "S&P 500 Companies",
-  "description": "S&P 500 constituent securities sourced from Wikipedia. Includes ticker symbol, security name, GICS sector and sub-industry, headquarters location, date added, SEC CIK, and founding information. A GitHub Action refreshes the data daily.",
+  "description": "S&P 500 constituent securities sourced from Wikipedia. Includes ticker symbol, security name, GICS sector and sub-industry, headquarters location, date added, SEC CIK, and founding information. A GitHub Action checks Wikipedia daily and commits when the list changes.",
   "status": "monitored",
   "collection": "reference-data",
-  "upkeep": {"mode":"living","refresh":"daily","workflow":".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "licenses": [
     {
       "name": "PDDL-1.0",
@@ -24,19 +28,30 @@
       "name": "sector-composition",
       "title": "S&P 500 Securities by Sector",
       "description": "Number of constituent securities by GICS sector. Industrials has the most (83); Information Technology and Financials tie for second (76 each). Energy (21) and Communication Services (22) have the fewest. These counts do not measure market-cap weights.",
-      "resources": ["sector-counts"],
+      "resources": [
+        "sector-counts"
+      ],
       "specType": "plot",
       "spec": {
         "height": 380,
         "marginLeft": 200,
-        "x": { "label": "Number of Securities", "grid": true },
-        "y": { "label": null },
+        "x": {
+          "label": "Number of Securities",
+          "grid": true
+        },
+        "y": {
+          "label": null
+        },
         "marks": [
           {
             "type": "barX",
-            "x": "count", "y": "sector",
-            "fill": "#2563eb", "tip": true,
-            "sort": { "y": "-x" }
+            "x": "count",
+            "y": "sector",
+            "fill": "#2563eb",
+            "tip": true,
+            "sort": {
+              "y": "-x"
+            }
           }
         ]
       }
