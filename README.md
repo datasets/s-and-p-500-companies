@@ -8,7 +8,7 @@ List of S&P 500 (Standard and Poor's 500) constituent securities, sourced from W
 
 ## Data
 
-A GitHub Action refreshes the data daily from Wikipedia ([workflow](.github/workflows/actions.yml)).
+Updated daily: a GitHub Action refreshes the data from Wikipedia ([workflow](.github/workflows/actions.yml)).
 
 The scraper extracts constituent information from Wikipedia's [List of S&P 500 companies][sp-list].
 
