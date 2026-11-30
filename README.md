@@ -44,10 +44,12 @@ Alternatively, you can use the provided Makefile to run the scraping with a simp
 
 Source: Wikipedia's [List of S&P 500 companies][sp-list].
 
-All data is licensed under the [Open Data Commons Public Domain Dedication and License][pddl]. All code is licensed under the MIT/BSD license.
+The data is derived from Wikipedia, whose text is available under the [Creative Commons Attribution-ShareAlike 4.0 License][ccbysa], so this dataset is licensed under the same terms. When you reuse it, credit Wikipedia's "List of S&P 500 companies" and share derived data under the same licence. All code is licensed under the MIT/BSD license.
 
-Note that while no credit is formally required a link back or credit to [Rufus Pollock][rp] and the [Open Knowledge Foundation][okfn] is much appreciated.
-
-[pddl]: http://opendatacommons.org/licenses/pddl/1.0/
+[ccbysa]: https://creativecommons.org/licenses/by-sa/4.0/
 [rp]: http://rufuspollock.com/
 [okfn]: http://okfn.org/
+
+## Trademark
+
+S&P 500® is a trademark of S&P Dow Jones Indices LLC. DataHub is not affiliated with, sponsored by or endorsed by S&P Dow Jones Indices LLC.
