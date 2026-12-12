@@ -1,7 +1,7 @@
 {
   "name": "s-and-p-500-companies",
   "title": "S&P 500 Companies",
-  "description": "Nearly half the companies in today's S&P 500 joined the index in the past ten years. The full list of its 500 companies (503 share classes), with sector, headquarters and the date each joined, taken from Wikipedia and checked daily.",
+  "description": "About a third of the companies in today's S&P 500 joined the index in the past ten years. The full list of its 500 companies (503 share classes), with sector, headquarters and the date each joined, taken from Wikipedia and checked daily.",
   "status": "monitored",
   "collection": "reference-data",
   "upkeep": {
