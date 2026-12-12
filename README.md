@@ -2,7 +2,7 @@
 
 ## What stands out
 
-Industrials has the most constituent securities (83 of 503); Information Technology and Financials tie for second with 76 each. Counts are of securities, not market-cap weights.
+Nearly half the companies in today's S&P 500 joined the index in the past ten years. Industrials, financials and tech together make up almost half the list (counts of companies, not market value).
 
 List of S&P 500 (Standard and Poor's 500) constituent securities, sourced from Wikipedia; a GitHub Action checks Wikipedia daily and commits when the list changes. The data contains 503 securities representing 500 distinct SEC Central Index Keys (CIKs), because some companies have more than one share class in the index.
 

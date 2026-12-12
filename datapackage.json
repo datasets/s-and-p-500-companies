@@ -1,7 +1,7 @@
 {
   "name": "s-and-p-500-companies",
   "title": "S&P 500 Companies",
-  "description": "S&P 500 constituent securities sourced from Wikipedia. Includes ticker symbol, security name, GICS sector and sub-industry, headquarters location, date added, SEC CIK, and founding information. A GitHub Action checks Wikipedia daily and commits when the list changes.",
+  "description": "Nearly half the companies in today's S&P 500 joined the index in the past ten years. The full list of its 500 companies (503 share classes), with sector, headquarters and the date each joined, taken from Wikipedia and checked daily.",
   "status": "monitored",
   "collection": "reference-data",
   "upkeep": {
@@ -26,8 +26,8 @@
   "views": [
     {
       "name": "sector-composition",
-      "title": "S&P 500 Securities by Sector",
-      "description": "Number of constituent securities by GICS sector. Industrials has the most (83); Information Technology and Financials tie for second (76 each). Energy (21) and Communication Services (22) have the fewest. These counts do not measure market-cap weights.",
+      "title": "Industrials, financials and tech make up almost half the S&P 500",
+      "description": "Number of S&P 500 securities in each sector. These are counts of companies, not shares of the index's market value.",
       "resources": [
         "sector-counts"
       ],
@@ -36,7 +36,7 @@
         "height": 380,
         "marginLeft": 200,
         "x": {
-          "label": "Number of Securities",
+          "label": "Number of securities",
           "grid": true
         },
         "y": {
@@ -47,11 +47,19 @@
             "type": "barX",
             "x": "count",
             "y": "sector",
-            "fill": "#2563eb",
+            "fill": "#111827",
             "tip": true,
             "sort": {
               "y": "-x"
             }
+          },
+          {
+            "type": "text",
+            "x": "count",
+            "y": "sector",
+            "text": "count",
+            "textAnchor": "start",
+            "dx": 4
           }
         ]
       }
