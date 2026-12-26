@@ -17,6 +17,8 @@ response = requests.get(
 response.raise_for_status()
 
 df = pd.read_html(StringIO(response.text), header=0)[0]
+# Wikipedia's footnote markers come through as text ("West Falls Church, Virginia[2]"): drop them.
+df = df.replace(r"\[(?:\d+|[a-z]|note \d+)\]", "", regex=True)
 
 # Add the listing exchange: match on ticker (Wikipedia writes BRK.B, SEC BRK-B), else on CIK
 # when the SEC lists that company on a single exchange. Values outside EXCHANGES (e.g. a secondary

@@ -12,7 +12,7 @@ Checked daily: a GitHub Action compares the data with Wikipedia and commits when
 
 The scraper extracts constituent information from Wikipedia's [List of S&P 500 companies][sp-list].
 
-The `Exchange` column gives the exchange each company's shares are listed on, matched by ticker from the SEC's [company tickers and exchanges list](https://www.sec.gov/files/company_tickers_exchange.json): 343 of the 503 share classes trade on the NYSE, 159 on Nasdaq and one (Cboe Global Markets) on Cboe (`CBOE`). Combine it with `Symbol` for tools that want `EXCHANGE:TICKER` (TradingView uses upper case, e.g. `NASDAQ:AAPL`). A cell is empty if the SEC list has no match for a new ticker yet.
+The `Exchange` column gives the exchange each company's shares are listed on, matched by ticker from the SEC's [company tickers and exchanges list](https://www.sec.gov/files/company_tickers_exchange.json): about 340 of the 503 share classes trade on the NYSE, about 160 on Nasdaq and one (Cboe Global Markets) on Cboe (`CBOE`). Combine it with `Symbol` for tools that want `EXCHANGE:TICKER` (TradingView uses upper case, e.g. `NASDAQ:AAPL`). A cell is empty if the SEC list has no match for a new ticker yet.
 
 The `Founded` field preserves mixed-format founding information from Wikipedia, including single years, multiple years and explanatory notes. Entries such as `2013 (1888)`, `1939 (2015)` and `1904/1946/1959` do not follow a uniform date ordering.
 
